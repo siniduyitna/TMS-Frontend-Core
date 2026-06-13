@@ -1,9 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.isStudent = isStudent;
-exports.parseStudent = parseStudent;
-const polyfill_1 = require("@js-temporal/polyfill");
-function isStudent(value) {
+import { Temporal } from "@js-temporal/polyfill";
+export function isStudent(value) {
     return (typeof value === "object" &&
         value !== null &&
         "id" in value &&
@@ -11,7 +7,7 @@ function isStudent(value) {
         typeof value.id === "string" &&
         typeof value.name === "string");
 }
-function parseStudent(raw) {
+export function parseStudent(raw) {
     if (typeof raw !== "object" || raw === null) {
         throw new TypeError(`Expected an object, received ${raw === null ? "null" : typeof raw}`);
     }
@@ -23,6 +19,6 @@ function parseStudent(raw) {
     return {
         id: obj.id,
         name: obj.name,
-        enrollmentDate: polyfill_1.Temporal.Now.instant(),
+        enrollmentDate: Temporal.Now.instant(),
     };
 }
